@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bosh sahifa | Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    {% include 'userbar.html' %}
+
+    <!-- MAIN CONTENT-->
+    <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="overview-wrap">
+                            <h2 class="title-1">Bosh sahifa — {{ request.user.username }}</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row m-t-25">
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="overview-item overview-item--c1">
+                            <div class="overview__inner">
+                                <div class="overview-box clearfix">
+                                    <div class="icon">
+                                        <i class="fa fa-list"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h2>{{ counts.categories }}</h2>
+                                        <span>Kategoriyalar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="overview-item overview-item--c2">
+                            <div class="overview__inner">
+                                <div class="overview-box clearfix">
+                                    <div class="icon">
+                                        <i class="fa fa-cutlery"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h2>{{ counts.products }}</h2>
+                                        <span>Mahsulotlar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-4">
+                        <div class="overview-item overview-item--c3">
+                            <div class="overview__inner">
+                                <div class="overview-box clearfix">
+                                    <div class="icon">
+                                        <i class="zmdi zmdi-account-o"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h2>{{ counts.customers }}</h2>
+                                        <span>Mijozlar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row m-t-25">
+                    <div class="col-sm-6 col-lg-6">
+                        <div class="overview-item overview-item--c1">
+                            <div class="overview__inner">
+                                <div class="overview-box clearfix">
+                                    <div class="icon">
+                                        <i class="zmdi zmdi-shopping-cart"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h2>{{ counts.orders }}</h2>
+                                        <span>Buyurtmalar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-lg-6">
+                        <div class="overview-item overview-item--c2">
+                            <div class="overview__inner">
+                                <div class="overview-box clearfix">
+                                    <div class="icon">
+                                        <i class="zmdi zmdi-collection-item"></i>
+                                    </div>
+                                    <div class="text">
+                                        <h2>{{ counts.order_products }}</h2>
+                                        <span>Buyurtma tarkiblari</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row m-t-25">
+                    <div class="col-lg-6">
+                        <div class="au-card m-b-30">
+                            <div class="au-card-inner">
+                                <h3 class="title-2 m-b-40">Statistika (Bar Chart)</h3>
+                                <canvas id="singelBarChart1"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="au-card m-b-30">
+                            <div class="au-card-inner">
+                                <h3 class="title-2 m-b-40">Taqsimot (Pie Chart)</h3>
+                                <canvas id="pieChart1"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script>
+(function($){
+  try {
+    var ctx = document.getElementById("singelBarChart1");
+    if (ctx) {
+      ctx.height = 150;
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ["Kategoriyalar", "Mahsulotlar", "Mijozlar", "Buyurtmalar", "Tarkiblar"],
+          datasets: [
+            {
+              label: "Soni",
+              data: [
+                {{ counts.categories|default:0 }},
+                {{ counts.products|default:0 }},
+                {{ counts.customers|default:0 }},
+                {{ counts.orders|default:0 }},
+                {{ counts.order_products|default:0 }}
+              ],
+              borderColor: "rgba(0, 123, 255, 0.9)",
+              borderWidth: "0",
+              backgroundColor: "rgba(0, 123, 255, 0.5)"
+            }
+          ]
+        },
+        options: {
+          legend: {
+            position: 'top',
+            labels: { fontFamily: 'Poppins' }
+          },
+          scales: {
+            xAxes: [{ ticks: { fontFamily: "Poppins" } }],
+            yAxes: [{ ticks: { beginAtZero: true, fontFamily: "Poppins" } }]
+          }
+        }
+      });
+    }
+  } catch (error) {
+    console.log(error);
+  }
+
+  try {
+    var pieCtx = document.getElementById("pieChart1");
+    if (pieCtx) {
+      pieCtx.height = 200;
+      new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+          datasets: [{
+            data: [
+              {{ counts.categories|default:0 }},
+              {{ counts.products|default:0 }},
+              {{ counts.customers|default:0 }},
+              {{ counts.orders|default:0 }}
+            ],
+            backgroundColor: [
+              "rgba(0, 123, 255, 0.9)",
+              "rgba(0, 192, 239, 0.8)",
+              "rgba(100, 221, 23, 0.8)",
+              "rgba(255, 193, 7, 0.8)"
+            ]
+          }],
+          labels: ["Kategoriyalar", "Mahsulotlar", "Mijozlar", "Buyurtmalar"]
+        },
+        options: {
+          legend: {
+            position: 'top',
+            labels: { fontFamily: 'Poppins' }
+          },
+          responsive: true
+        }
+      });
+    }
+  } catch (error) {
+    console.log(error);
+  }
+})(jQuery);
+</script>
+{% endblock %}

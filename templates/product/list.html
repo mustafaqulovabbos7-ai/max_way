@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mahsulotlar | Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    {% include 'userbar.html' %}
+
+    <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row m-b-25">
+                    <div class="col-md-12">
+                        <div class="overview-wrap">
+                            <h2 class="title-1">Mahsulotlar</h2>
+                            <a href="{% url 'product_create' %}" class="au-btn au-btn-icon au-btn--blue au-btn--small">
+                                <i class="zmdi zmdi-plus"></i>Yangi mahsulot
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive table--no-card m-b-30">
+                            <table class="table table-borderless table-striped table-earning">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Rasm</th>
+                                        <th>Nomi</th>
+                                        <th>Kategoriya</th>
+                                        <th>Tan narxi</th>
+                                        <th>Sotuv narxi</th>
+                                        <th class="text-right">Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in products %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>
+                                            {% if item.image %}
+                                                <img src="{{ item.image.url }}" alt="{{ item.title }}" style="width: 56px; height: 56px; object-fit: cover; border-radius: 6px;">
+                                            {% else %}
+                                                <span class="text-muted">Rasm yo‘q</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ item.title|default:"Nomsiz mahsulot" }}</td>
+                                        <td>{{ item.category.title|default:"Kategoriyasiz" }}</td>
+                                        <td>{{ item.cost }} UZS</td>
+                                        <td>{{ item.price }} UZS</td>
+                                        <td class="text-right">
+                                            <a href="{% url 'product_edit' item.id %}" class="btn btn-sm btn-warning">
+                                                Tahrirlash
+                                            </a>
+                                            <a href="{% url 'product_delete' item.id %}" class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Ushbu mahsulotni o‘chirishni xohlaysizmi?');">
+                                                O‘chirish
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">Hozircha mahsulotlar yo‘q.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

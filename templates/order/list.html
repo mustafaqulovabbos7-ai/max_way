@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Buyurtmalar | Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    {% include 'userbar.html' %}
+
+    <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row m-b-25">
+                    <div class="col-md-12">
+                        <div class="overview-wrap">
+                            <h2 class="title-1">Buyurtmalar</h2>
+                            <a href="{% url 'order_create' %}" class="au-btn au-btn-icon au-btn--blue au-btn--small">
+                                <i class="zmdi zmdi-plus"></i>Yangi buyurtma
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive table--no-card m-b-30">
+                            <table class="table table-borderless table-striped table-earning">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Mijoz</th>
+                                        <th>Taomlar (OrderProduct)</th>
+                                        <th>To‘lov turi</th>
+                                        <th>Holati</th>
+                                        <th>Manzil</th>
+                                        <th>Sana</th>
+                                        <th class="text-right">Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for order in orders %}
+                                    <tr>
+                                        <td>{{ order.id }}</td>
+                                        <td>{{ order.customer.first_name }} {{ order.customer.last_name }}</td>
+                                        <td>
+                                            {% for item in order.orderproduct_set.all %}
+                                                <div>
+                                                    {{ item.product.title }} — <strong>{{ item.count }} ta</strong> ({{ item.price }})
+                                                </div>
+                                            {% empty %}
+                                                <span class="text-muted">Taom biriktirilmagan</span>
+                                            {% endfor %}
+                                        </td>
+                                        <td>{{ order.payment_type }}</td>
+                                        <td>{{ order.status }}</td>
+                                        <td>{{ order.address }}</td>
+                                        <td>{{ order.created_at|date:"Y-m-d H:i" }}</td>
+                                        <td class="text-right">
+                                            <a href="{% url 'order_edit' order.id %}" class="btn btn-sm btn-warning">
+                                                Tahrirlash
+                                            </a>
+                                            <a href="{% url 'order_delete' order.id %}" class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Ushbu buyurtmani o‘chirishni xohlaysizmi?');">
+                                                O‘chirish
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="8" class="text-center">Hozircha buyurtmalar yo‘q.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

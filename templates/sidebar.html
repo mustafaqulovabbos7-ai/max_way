@@ -1,0 +1,37 @@
+{% load static %}
+<!-- MENU SIDEBAR-->
+<aside class="menu-sidebar d-none d-lg-block">
+    <div class="logo">
+        <a href="{% url 'home_page' %}">
+            <img src="{% static 'dashboard/images/icon/logo.png' %}" alt="Admin Dashboard" />
+        </a>
+    </div>
+    <div class="menu-sidebar__content js-scrollbar1">
+        <nav class="navbar-sidebar">
+            <ul class="list-unstyled navbar__list">
+                <li>
+                    <a href="{% url 'home_page' %}"><i class="fas fa-tachometer-alt"></i>Bosh sahifa</a>
+                </li>
+                <li>
+                    <a href="{% url 'category_list' %}"><i class="fas fa-list"></i>Kategoriyalar</a>
+                </li>
+                <li>
+                    <a href="{% url 'product_list' %}"><i class="fas fa-utensils"></i>Mahsulotlar</a>
+                </li>
+                <li>
+                    <a href="{% url 'order_list' %}"><i class="fas fa-shopping-cart"></i>Buyurtmalar</a>
+                </li>
+                <li>
+                    <a href="{% url 'order_product_list' %}"><i class="fas fa-boxes"></i>Buyurtma mahsulotlari</a>
+                </li>
+                <li>
+                    <a href="{% url 'profile' %}"><i class="fas fa-user"></i>Profil</a>
+                </li>
+                <li>
+                    <a href="{% url 'logout_page' %}"><i class="fas fa-sign-out-alt"></i>Chiqish</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</aside>
+<!-- END MENU SIDEBAR-->

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kategoriya formasi | Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    {% include 'userbar.html' %}
+
+    <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row m-b-25">
+                    <div class="col-md-12">
+                        <div class="overview-wrap">
+                            <h2 class="title-1">
+                                {% if form.instance.pk %}Kategoriyani tahrirlash{% else %}Yangi kategoriya qo‘shish{% endif %}
+                            </h2>
+                            <a href="{% url 'category_list' %}" class="au-btn au-btn-icon au-btn--green au-btn--small">
+                                <i class="zmdi zmdi-arrow-left"></i>Ro‘yxatga qaytish
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Kategoriya ma’lumotlari</strong>
+                            </div>
+                            <div class="card-body card-block">
+                                <form method="post" novalidate>
+                                    {% csrf_token %}
+
+                                    {% if form.non_field_errors %}
+                                        <div class="alert alert-danger">
+                                            {{ form.non_field_errors }}
+                                        </div>
+                                    {% endif %}
+
+                                    {{ form.as_p }}
+
+                                    <div class="form-actions form-group m-t-20">
+                                        <button type="submit" class="btn btn-primary btn-sm">
+                                            <i class="fa fa-save"></i> Saqlash
+                                        </button>
+                                        <a href="{% url 'category_list' %}" class="btn btn-secondary btn-sm">
+                                            Bekor qilish
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

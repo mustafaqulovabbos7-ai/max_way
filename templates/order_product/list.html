@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Buyurtma mahsulotlari | Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    {% include 'userbar.html' %}
+
+    <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row m-b-25">
+                    <div class="col-md-12">
+                        <div class="overview-wrap">
+                            <h2 class="title-1">Buyurtma mahsulotlari (OrderProduct)</h2>
+                            <a href="{% url 'order_product_create' %}" class="au-btn au-btn-icon au-btn--blue au-btn--small">
+                                <i class="zmdi zmdi-plus"></i>Mahsulot biriktirish
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive table--no-card m-b-30">
+                            <table class="table table-borderless table-striped table-earning">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Buyurtma</th>
+                                        <th>Mahsulot</th>
+                                        <th>Soni</th>
+                                        <th>Narxi</th>
+                                        <th class="text-right">Amallar</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in order_products %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>#{{ item.order.id }} — {{ item.order.customer.first_name }} {{ item.order.customer.last_name }}</td>
+                                        <td>{{ item.product.title }}</td>
+                                        <td>{{ item.count }}</td>
+                                        <td>{{ item.price }}</td>
+                                        <td class="text-right">
+                                            <a href="{% url 'order_product_edit' item.id %}" class="btn btn-sm btn-warning">
+                                                Tahrirlash
+                                            </a>
+                                            <a href="{% url 'order_product_delete' item.id %}" class="btn btn-sm btn-danger"
+                                               onclick="return confirm('Ushbu yozuvni o‘chirishni xohlaysizmi?');">
+                                                O‘chirish
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="6" class="text-center">Hozircha buyurtmaga biriktirilgan mahsulotlar yo‘q.</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

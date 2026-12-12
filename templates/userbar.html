@@ -1,0 +1,48 @@
+{% load static %}
+<header class="header-desktop">
+    <div class="section__content section__content--p30">
+        <div class="container-fluid">
+            <div class="header-wrap">
+                <div class="header-button">
+                    <div class="account-wrap">
+                        <div class="account-item clearfix js-item-menu">
+                            <div class="image">
+                                <img src="{% static 'dashboard/images/icon/avatar-01.jpg' %}" alt="{{ request.user.username|default:'User' }}" />
+                            </div>
+                            <div class="content">
+                                <a class="js-acc-btn" href="#">{{ request.user.username|default:"Guest" }}</a>
+                            </div>
+                            <div class="account-dropdown js-dropdown">
+                                <div class="info clearfix">
+                                    <div class="image">
+                                        <a href="{% url 'profile' %}">
+                                            <img src="{% static 'dashboard/images/icon/avatar-01.jpg' %}" alt="{{ request.user.username|default:'User' }}" />
+                                        </a>
+                                    </div>
+                                    <div class="content">
+                                        <h5 class="name">
+                                            <a href="{% url 'profile' %}">{{ request.user.username|default:"Guest" }}</a>
+                                        </h5>
+                                        <span class="email">{{ request.user.email|default:"No email" }}</span>
+                                    </div>
+                                </div>
+                                <div class="account-dropdown__body">
+                                    <div class="account-dropdown__item">
+                                        <a href="{% url 'profile' %}">
+                                            <i class="zmdi zmdi-account"></i>Profil
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="account-dropdown__footer">
+                                    <a href="{% url 'logout_page' %}">
+                                        <i class="zmdi zmdi-power"></i>Chiqish
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
